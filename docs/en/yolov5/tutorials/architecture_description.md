@@ -34,7 +34,7 @@ To test the speed of `SPP` and `SPPF`, the following code can be used:
 import time
 
 import torch
-import torch.nn as nn
+from torch import nn
 
 
 class SPP(nn.Module):
@@ -161,7 +161,7 @@ The overall [loss function](https://www.ultralytics.com/glossary/loss-function) 
 
 The objectness losses of the three prediction layers (`P3`, `P4`, `P5`) are weighted differently. The balance weights are `[4.0, 1.0, 0.4]` respectively. This approach ensures that the predictions at different scales contribute appropriately to the total loss.
 
-![obj_loss](https://latex.codecogs.com/svg.image?L_{obj}=4.0\cdot&space;L_{obj}^{small}+1.0\cdot&space;L_{obj}^{medium}+0.4\cdot&space;L_{obj}^{large})
+![obj_loss](https://latex.codecogs.com/svg.image?L_{obj}=4.0\cdot\&space;L_{obj}^{small}+1.0\cdot\&space;L_{obj}^{medium}+0.4\cdot\&space;L_{obj}^{large})
 
 ### 4.3 Eliminate Grid Sensitivity
 
@@ -169,8 +169,8 @@ The YOLOv5 architecture makes some important changes to the box prediction strat
 
 ![b_x](<https://latex.codecogs.com/svg.image?b_x=\sigma(t_x)+c_x>)
 ![b_y](<https://latex.codecogs.com/svg.image?b_y=\sigma(t_y)+c_y>)
-![b_w](https://latex.codecogs.com/svg.image?b_w=p_w\cdot&space;e^{t_w})
-![b_h](https://latex.codecogs.com/svg.image?b_h=p_h\cdot&space;e^{t_h})
+![b_w](https://latex.codecogs.com/svg.image?b_w=p_w\cdot\&space;e^{t_w})
+![b_h](https://latex.codecogs.com/svg.image?b_h=p_h\cdot\&space;e^{t_h})
 
 <img src="https://user-images.githubusercontent.com/31005897/158508027-8bf63c28-8290-467b-8a3e-4ad09235001a.png#pic_center" width=40% alt="YOLOv5 grid computation">
 
@@ -209,7 +209,7 @@ This process follows these steps:
 
 ![rmax](<https://latex.codecogs.com/svg.image?r^{max}=max(r_w^{max},r_h^{max})>)
 
-![match](https://latex.codecogs.com/svg.image?r^{max}<{\rm&space;anchor_t})
+![match](https://latex.codecogs.com/svg.image?r^{max}<{\rm\&space;anchor_t})
 
 <img src="https://user-images.githubusercontent.com/31005897/158508119-fbb2e483-7b8c-4975-8e1f-f510d367f8ff.png#pic_center" width=70% alt="YOLOv5 IoU computation">
 
